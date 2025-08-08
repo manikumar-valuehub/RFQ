@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quote Request Form</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f2f6fc;
+      display: flex;
+      justify-content: center;
+      padding: 40px 10px;
+    }
+
+    .container {
+      display: flex;
+      width: 90%;
+      max-width: 1100px;
+     background: linear-gradient(135deg, #e9ebf0db, #ffffff);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(177, 35, 35, 0.1);
+    }
+
+    .left {
+      width: 45%;
+       background: linear-gradient(135deg, #5d3030, #10245f);
+       color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      text-align: center;
+    }
+       .left:hover{
+              background: linear-gradient(135deg, #000000, #9b2525);
+    }
+
+    .left img {
+      max-width: 100px;
+      margin-bottom: 20px;
+      border-radius: 20px;
+     
+    }
+
+    .left h2 {
+      margin: 10px 0;
+    }
+
+    .left p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .right {
+      width: 55%;
+      padding: 40px 30px;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 1;
+  border-radius: 0px; 
+    }
+    
+.right:hover {
+  transform: scale(1.02);
+  border-radius: 20px;
+ box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15), 0 0 10px rgba(0, 153, 255, 0.1);
+
+  background-color: #ffffff;
+
+}
+
+    .right h2 {
+      margin-bottom: 20px;
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #333;
+      text-align: left;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"] {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    input:hover,
+    input:focus {
+      border-color: #e049dd;
+      outline: none;
+      box-shadow: 0 0 5px rgba(42, 87, 224, 0.3);
+    }
+
+    .product-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .product-row input {
+      flex: 1;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: red;
+      cursor: pointer;
+    }
+
+    .add-btn,
+    input[type="submit"] {
+      align-self: center;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .add-btn {
+      background-color: #007bff;
+    }
+
+    .add-btn:hover {
+      background-color: #0056b3;
+    }
+
+    input[type="submit"] {
+      margin-top: 30px;
+      background-color: #28a745;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #218838;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .left,
+      .right {
+        width: 100%;
+      }
+
+      .form-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Left: Company Info -->
+  <div class="left">
+   <img src="../assets/Nirman.png" alt="Company Logo" style="width: 1500px;">
+    <h2>Nirman Engineering Pvt Ltd</h2>
+    <p>
+      Reliable engineering products provider. We manufacture top-grade equipment in GC1000, GC3000, and GC5000 series, trusted by major industries.
+    </p>
+  </div>
+
+  <!-- Right: Form Section -->
+  <div class="right">
+    <h2 style="color: rgb(211, 59, 59);">Request For Quote</h2>
+    <form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST" onsubmit="combineProductTextData()">
+      <input type="hidden" name="oid" value="00DgL000006lUon">
+      <input type="hidden" name="retURL" value="http://google.com">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="first_name">First Name</label>
+          <input id="first_name" name="first_name" type="text" maxlength="40" required>
+        </div>
+        <div class="form-group">
+          <label for="last_name">Last Name</label>
+          <input id="last_name" name="last_name" type="text" maxlength="80" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" maxlength="80" required>
+        </div>
+        <div class="form-group">
+          <label for="mobile">Mobile</label>
+          <input id="mobile" name="mobile" type="text" maxlength="40" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="company">Company</label>
+          <input id="company" name="company" type="text" maxlength="40" required>
+        </div>
+        <div class="form-group">
+          <!-- Spacer for alignment -->
+        </div>
+      </div>
+
+      <label style="margin-top: 20px;">Products Requested</label>
+      <div id="productContainer">
+        <div class="product-row">
+          <input type="text" placeholder="Product Name">
+          <input type="number" placeholder="Quantity" min="1">
+          <button type="button" class="remove-btn" onclick="removeProductRow(this)">❌</button>
+        </div>
+      </div>
+
+      <button type="button" class="add-btn" onclick="addProductRow()">+ Add Product</button>
+
+      <input type="hidden" id="product_summary" name="00NgL000012za5B">
+      <input type="submit" value="Submit Quote Request">
+    </form>
+  </div>
+</div>
+
+<script>
+  function addProductRow() {
+    const container = document.getElementById("productContainer");
+    const row = document.createElement("div");
+    row.className = "product-row";
+    row.innerHTML = `
+      <input type="text" placeholder="Product Name">
+      <input type="number" placeholder="Quantity" min="1">
+      <button type="button" class="remove-btn" onclick="removeProductRow(this)">❌</button>
+    `;
+    container.appendChild(row);
+  }
+
+  function removeProductRow(button) {
+    const row = button.closest(".product-row");
+    row.remove();
+  }
+
+  function combineProductTextData() {
+    const rows = document.querySelectorAll(".product-row");
+    const summary = [];
+
+    rows.forEach(row => {
+      const name = row.querySelector("input[type='text']").value;
+      const qty = row.querySelector("input[type='number']").value;
+      if (name && qty) {
+        summary.push(`${name} - ${qty}`);
+      }
+    });
+
+    document.getElementById("product_summary").value = summary.join(", ");
+  }
+</script>
+
+</body>
+</html>
